@@ -35,3 +35,5 @@
 - ci.yml: SDK bridge Linux build includes keyboard teleoperation; --help checks built executable loading without input or robot access.
 
 - ci.yml / release-smoke.yml: Linux SDK keyboard builds use libxcb1-dev; reader CI compiles offline input/cleanup tests without a desktop or robot.
+
+- 个人 fork 的 Pages 发布分支可用 `docs/personal-pages-source.txt` 指定完整源码提交 SHA，文档和版本说明从该提交构建。

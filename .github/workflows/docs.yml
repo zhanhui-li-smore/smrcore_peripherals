@@ -20,6 +20,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
+      - name: Select the personal Pages source
+        if: github.repository == 'zhanhui-li-smore/smrcore_peripherals' && github.ref == 'refs/heads/feat/pico-readers-and-release' && github.event_name != 'pull_request'
+        run: |
+          if [[ -f docs/personal-pages-source.txt ]]; then
+            source_sha=$(cat docs/personal-pages-source.txt)
+            [[ "$source_sha" =~ ^[a-f0-9]{40}$ ]]
+            git checkout --detach "$source_sha"
+            echo "Building personal Pages documentation from $source_sha"
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
